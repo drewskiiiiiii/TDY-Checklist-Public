@@ -22,7 +22,6 @@
     --accent:        #00d4ff;
     --accent-dim:    rgba(0, 212, 255, 0.10);
     --accent-border: rgba(0, 212, 255, 0.30);
-    --accent-glow:   rgba(0, 212, 255, 0.5);
     --green:         #00e5a0;
     --green-dim:     rgba(0, 229, 160, 0.12);
     --red:           #ff4d6a;
@@ -88,7 +87,7 @@
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     transition: background-color 0.25s, border-color 0.25s;
-    box-shadow: 0 1px 0 var(--border), 0 4px 24px rgba(0,0,0,0.3);
+    box-shadow: 0 1px 0 var(--border);
   }
   .header-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; position: relative; }
   .header-title-wrap { position: absolute; left: 50%; transform: translateX(-50%); display: flex; justify-content: center; pointer-events: none; }
@@ -114,7 +113,7 @@
   .cao-box {
     display: inline-flex; align-items: center; gap: 2px;
     font-family: var(--font-mono);
-    font-size: 8px; font-weight: 700;
+    font-size: 8px; font-weight: 600;
     letter-spacing: 0.4px; text-transform: uppercase;
     color: var(--accent);
     background: var(--accent-dim);
@@ -143,7 +142,7 @@
     font-size: 11px; font-weight: 600;
     padding: 5px 11px; border-radius: 20px;
     cursor: pointer; letter-spacing: 0.3px;
-    flex-shrink: 0; transition: all 0.18s;
+    flex-shrink: 0; transition: color 0.18s, background-color 0.18s, border-color 0.18s, opacity 0.18s, transform 0.18s;
     z-index: 2;
   }
   .reset-btn:active { opacity: 0.5; }
@@ -153,23 +152,23 @@
     border: 1px solid var(--border-hi);
     color: var(--muted);
     font-family: var(--font-mono);
-    font-size: 12px; font-weight: 700;
+    font-size: 12px; font-weight: 600;
     width: 24px; height: 24px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: all 0.18s;
+    cursor: pointer; transition: color 0.18s, background-color 0.18s, border-color 0.18s, opacity 0.18s, transform 0.18s;
     z-index: 2; padding: 0;
   }
   .help-btn:active { opacity: 0.5; transform: scale(0.9); }
 
   /* ── EDIT MODE ────────────────────────────────────────── */
-  .delete-btn { display: none; background: none; border: none; color: var(--red); font-size: 14px; font-weight: bold; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
+  .delete-btn { display: none; background: none; border: none; color: var(--red); font-size: 14px; font-weight: 600; cursor: pointer; padding: 2px 6px; border-radius: 4px; }
   .delete-btn:active { opacity: 0.5; }
   .add-btn {
     display: none; background: var(--glass); border: 1px dashed var(--border-hi);
     color: var(--muted); font-size: 11px; font-weight: 600;
     cursor: pointer; padding: 8px 12px; border-radius: var(--radius-sm);
-    width: 100%; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.6px;
-    font-family: var(--font-body); transition: all 0.18s;
+    width: 100%; margin-top: 6px;
+    font-family: var(--font-body); transition: color 0.18s, background-color 0.18s, border-color 0.18s, opacity 0.18s, transform 0.18s;
   }
   body.edit-mode .delete-btn { display: inline-flex; }
   body.edit-mode .add-btn { display: block; }
@@ -210,7 +209,6 @@
   .progress-fill {
     height: 100%; background: var(--accent); border-radius: 3px;
     transition: width 0.5s cubic-bezier(.4,0,.2,1);
-    box-shadow: 0 0 10px var(--accent-glow);
   }
 
   /* ── SEARCH LABELS ──────────────────────────────────────── */
@@ -222,7 +220,7 @@
   /* ── MODE TOGGLE ────────────────────────────────────────── */
   .mode-toggle-wrap { display: flex; justify-content: center; margin-bottom: 11px; position: relative; z-index: 2; }
   .mode-toggle { display: inline-flex; background: var(--surface2); border: 1px solid var(--border-hi); border-radius: 20px; padding: 3px; }
-  .mode-btn { background: transparent; border: none; color: var(--muted); font-family: var(--font-body); font-size: 11px; font-weight: 700; padding: 6px 18px; border-radius: 18px; cursor: pointer; transition: all 0.2s; }
+  .mode-btn { background: transparent; border: none; color: var(--muted); font-family: var(--font-body); font-size: 11px; font-weight: 600; padding: 6px 18px; border-radius: 18px; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s; }
   .mode-btn.active { background: var(--surface3); color: var(--text); box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
   body.light-mode .mode-btn.active { background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
 
@@ -247,7 +245,7 @@
     padding: 6px 14px;
     border-radius: 20px;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s;
     white-space: nowrap;
     display: flex; align-items: center; gap: 6px;
     letter-spacing: 0.2px;
@@ -262,20 +260,20 @@
     background: var(--accent-dim);
     color: var(--accent);
   }
-  .tab.active .tab-dot { background: var(--accent); box-shadow: 0 0 6px var(--accent-glow); }
+  .tab.active .tab-dot { background: var(--accent); }
 
   /* ── SECTION ──────────────────────────────────────────── */
   .section { display: none; padding: 12px 14px 0; }
   .section.active { display: block; }
   .section.search-active { display: block !important; }
-  .section-search-label { display: none; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--accent); border: 1px solid var(--accent-border); padding: 2px 9px; border-radius: var(--radius-xs); margin-bottom: 8px; width: fit-content; font-family: var(--font-mono); }
+  .section-search-label { display: none; font-size: 10px; font-weight: 600; color: var(--accent); border: 1px solid var(--accent-border); padding: 2px 9px; border-radius: var(--radius-xs); margin-bottom: 8px; width: fit-content; font-family: var(--font-mono); }
   .section.search-active .section-search-label { display: inline-block; }
 
   /* ── GROUP HEADER ──────────────────────────────────────── */
   .group-header {
     font-family: var(--font-mono);
     font-size: 10px; font-weight: 600;
-    letter-spacing: 1.2px; text-transform: uppercase;
+
     color: var(--muted);
     padding: 16px 0 6px;
     display: flex; align-items: center; gap: 10px;
@@ -294,7 +292,7 @@
     display: flex; align-items: center; gap: 12px;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-left: 2px solid var(--accent-border);
+    border-left: 2px solid var(--border-hi);
     border-radius: var(--radius-sm);
     padding: 12px 14px;
     cursor: pointer;
@@ -313,7 +311,7 @@
     width: 38px; height: 38px; flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer;
-    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s;
     -webkit-tap-highlight-color: transparent;
   }
   .star-btn svg { width: 20px; height: 20px; transition: transform 0.2s, fill 0.2s; }
@@ -350,12 +348,11 @@
     border: 1.5px solid var(--border-hi);
     border-radius: 6px;
     display: flex; align-items: center; justify-content: center;
-    transition: all 0.18s cubic-bezier(.34,1.56,.64,1);
+    transition: color 0.18s, background-color 0.18s, border-color 0.18s, opacity 0.18s, transform 0.18s;
     background: var(--surface2);
   }
   .check-item.done .checkbox {
     background: var(--accent); border-color: var(--accent);
-    box-shadow: 0 0 12px var(--accent-glow);
     border-radius: 6px;
   }
   .checkmark { display: none; width: 10px; height: 7px; }
@@ -402,15 +399,15 @@
     border: 1px solid var(--accent-border);
     color: var(--accent);
     font-family: var(--font-body);
-    font-size: 12px; font-weight: 700;
+    font-size: 12px; font-weight: 600;
     padding: 9px 18px;
     border-radius: var(--radius-sm);
     cursor: pointer; letter-spacing: 0.3px;
-    transition: all 0.18s; white-space: nowrap;
+    transition: color 0.18s, background-color 0.18s, border-color 0.18s, opacity 0.18s, transform 0.18s; white-space: nowrap;
     min-width: 90px;
   }
   .tc-bottom-btn:active { opacity: 0.6; transform: scale(0.97); }
-  .tc-bottom-btn.active { background: var(--accent-dim); border-color: var(--accent); box-shadow: 0 0 14px var(--accent-glow); }
+  .tc-bottom-btn.active { background: var(--accent-dim); border-color: var(--accent); }
   #tc-return-btn { min-width: 130px; }
 
   /* ── EDIT ACTIONS ──────────────────────────────────────── */
@@ -418,9 +415,9 @@
   .edit-toggle-btn {
     background: var(--surface2); border: 1px solid var(--border-hi);
     color: var(--text2); font-family: var(--font-body);
-    font-size: 11px; font-weight: 700;
+    font-size: 11px; font-weight: 600;
     padding: 6px 12px; border-radius: 20px;
-    cursor: pointer; transition: all 0.18s; white-space: nowrap;
+    cursor: pointer; transition: color 0.18s, background-color 0.18s, border-color 0.18s, opacity 0.18s, transform 0.18s; white-space: nowrap;
     letter-spacing: 0.3px;
   }
   .edit-toggle-btn.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent-border); }
@@ -428,7 +425,7 @@
     display: none; background: transparent; border: 1px solid rgba(255,77,106,0.35);
     color: var(--red); font-size: 10px; font-weight: 600;
     padding: 4px 10px; border-radius: 20px;
-    cursor: pointer; font-family: var(--font-body); transition: all 0.18s;
+    cursor: pointer; font-family: var(--font-body); transition: color 0.18s, background-color 0.18s, border-color 0.18s, opacity 0.18s, transform 0.18s;
   }
   body.edit-mode .restore-btn { display: block; }
 
@@ -446,7 +443,7 @@
     display: block; color: var(--muted);
     font-family: var(--font-mono);
     font-size: 10px; font-weight: 600; margin-bottom: 6px;
-    text-transform: uppercase; letter-spacing: 0.8px;
+
   }
 
   .tc-input, .tc-select {
@@ -465,17 +462,17 @@
     background: var(--surface2); border: 1px solid var(--border-hi);
     color: var(--text2); padding: 10px 14px;
     border-radius: var(--radius-sm); font-weight: 600;
-    font-family: var(--font-body); cursor: pointer; transition: all 0.18s; text-align: center;
+    font-family: var(--font-body); cursor: pointer; transition: color 0.18s, background-color 0.18s, border-color 0.18s, opacity 0.18s, transform 0.18s; text-align: center;
     font-size: 14px;
   }
   .tc-btn:hover { border-color: var(--border-hi); background: var(--surface3); }
   .tc-btn.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent-border); }
-  .tc-btn.bad { border-color: var(--red) !important; box-shadow: 0 0 10px rgba(255,77,106,0.3); color: var(--red); }
+  .tc-btn.bad { border-color: var(--red) !important; color: var(--red); }
 
   .tc-section-title {
     font-family: var(--font-mono);
-    font-weight: 700; font-size: 11px; margin: 18px 0 10px;
-    color: var(--muted); text-transform: uppercase; letter-spacing: 1px;
+    font-weight: 600; font-size: 11px; margin: 18px 0 10px;
+    color: var(--muted);
   }
 
   .tc-timeline {
@@ -494,8 +491,9 @@
   .tc-name { font-size: 13px; color: var(--text2); font-weight: 500; }
   .tc-time { font-family: var(--font-mono); font-weight: 600; font-size: 13px; color: var(--accent); letter-spacing: 0.5px; }
   .tc-hint { color: var(--muted); font-size: 10px; margin-left: 6px; font-family: var(--font-mono); }
+  .tc-label .tc-hint { display: block; margin: 2px 0 0; }
 
-  .tc-notice { display: none; font-size: 11px; font-weight: 700; padding: 5px 12px; border-radius: 20px; margin-bottom: 10px; font-family: var(--font-mono); letter-spacing: 0.3px; }
+  .tc-notice { display: none; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 20px; margin-bottom: 10px; font-family: var(--font-mono); letter-spacing: 0.3px; }
   .tc-notice.warn { display: inline-flex; background: rgba(245,200,66,0.15); color: var(--yellow); border: 1px solid rgba(245,200,66,0.4); }
   .tc-notice.bad  { display: inline-flex; background: rgba(255,77,106,0.15); color: var(--red); border: 1px solid rgba(245,200,66,0.4); }
 
@@ -510,14 +508,14 @@
 
   .tc-primary-btn {
     background: var(--surface2); border: 1px solid var(--border-hi);
-    color: var(--text2); font-weight: 700; padding: 12px;
-    border-radius: var(--radius-sm); text-transform: uppercase;
+    color: var(--text2); font-weight: 600; padding: 12px;
+    border-radius: var(--radius-sm);
     font-family: var(--font-body); font-size: 13px; letter-spacing: 0.4px;
-    cursor: pointer; transition: all 0.2s;
+    cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s;
   }
   .tc-primary-btn.ready {
     background: var(--accent); color: #000;
-    border-color: var(--accent); box-shadow: 0 0 16px var(--accent-glow);
+    border-color: var(--accent);
   }
   .tc-primary-btn.needs-run { box-shadow: 0 0 0 2px var(--yellow) inset; }
 
@@ -526,7 +524,7 @@
     background: var(--surface2); color: var(--text2);
     border: 1px solid var(--border-hi);
     font-family: var(--font-body); font-size: 11px; font-weight: 600;
-    cursor: pointer; transition: all 0.18s; letter-spacing: 0.3px;
+    cursor: pointer; transition: color 0.18s, background-color 0.18s, border-color 0.18s, opacity 0.18s, transform 0.18s; letter-spacing: 0.3px;
   }
 
   .duty-chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 6px; }
@@ -534,11 +532,11 @@
     background: var(--surface2); border: 1px solid var(--border-hi);
     color: var(--text2); padding: 8px 14px;
     border-radius: 20px; font-weight: 600;
-    font-family: var(--font-body); cursor: pointer; transition: all 0.18s;
+    font-family: var(--font-body); cursor: pointer; transition: color 0.18s, background-color 0.18s, border-color 0.18s, opacity 0.18s, transform 0.18s;
     font-size: 13px; user-select: none;
   }
   .duty-chip:hover { background: var(--surface3); }
-  .duty-chip.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent-border); box-shadow: 0 0 8px var(--accent-glow); }
+  .duty-chip.active { background: var(--accent-dim); color: var(--accent); border-color: var(--accent-border); }
   .tc-copy-btn:not(:disabled):hover { background: var(--accent-dim); color: var(--accent); border-color: var(--accent-border); }
 
   .tc-tiny { font-size: 10px; color: var(--muted); margin-top: 4px; font-family: var(--font-mono); }
@@ -551,7 +549,7 @@
     transition: border-color 0.15s;
   }
   .pub-group:hover { border-color: var(--border-hi); }
-  .pub-title { font-size: 11px; font-weight: 700; color: var(--accent); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; font-family: var(--font-mono); }
+  .pub-title { font-size: 11px; font-weight: 600; color: var(--accent); margin-bottom: 10px; font-family: var(--font-mono); }
   .pub-item {
     font-size: 13px; color: var(--text2); margin-bottom: 7px; line-height: 1.4;
     padding-left: 10px; border-left: 2px solid var(--border-hi);
@@ -564,22 +562,22 @@
   .pub-editable { outline: none; background: transparent; border: none; border-bottom: 1px dashed transparent; color: inherit; font: inherit; width: 100%; transition: border-color 0.15s; cursor: default; }
   .pubs-edit-mode .pub-editable { border-bottom-color: var(--border-hi); cursor: text; }
   .pubs-edit-mode .pub-editable:focus { border-bottom-color: var(--accent); }
-  .pub-del-btn { display: none; background: none; border: none; color: var(--red); font-size: 13px; font-weight: bold; cursor: pointer; padding: 0 3px; line-height: 1; flex-shrink: 0; margin-top: 1px; opacity: 0.7; }
+  .pub-del-btn { display: none; background: none; border: none; color: var(--red); font-size: 13px; font-weight: 600; cursor: pointer; padding: 0 3px; line-height: 1; flex-shrink: 0; margin-top: 1px; opacity: 0.7; }
   .pub-del-btn:hover { opacity: 1; }
   .pubs-edit-mode .pub-del-btn { display: inline-block; }
   .pub-add-item-btn {
     display: none; background: var(--glass); border: 1px dashed var(--border-hi);
     color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer;
     padding: 5px 10px; border-radius: var(--radius-xs); width: 100%;
-    margin-top: 9px; text-transform: uppercase; letter-spacing: 0.6px;
-    font-family: var(--font-mono); transition: all 0.18s;
+    margin-top: 9px;
+    font-family: var(--font-mono); transition: color 0.18s, background-color 0.18s, border-color 0.18s, opacity 0.18s, transform 0.18s;
   }
   .pubs-edit-mode .pub-add-item-btn { display: block; }
   .pub-group-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-  .pub-title-editable { font-size: 11px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; outline: none; background: transparent; border: none; border-bottom: 1px dashed transparent; font-family: var(--font-mono); flex: 1; transition: border-color 0.15s; cursor: default; }
+  .pub-title-editable { font-size: 11px; font-weight: 600; color: var(--accent); outline: none; background: transparent; border: none; border-bottom: 1px dashed transparent; font-family: var(--font-mono); flex: 1; transition: border-color 0.15s; cursor: default; }
   .pubs-edit-mode .pub-title-editable { border-bottom-color: var(--accent-border); cursor: text; }
   .pubs-edit-mode .pub-title-editable:focus { border-bottom-color: var(--accent); }
-  .pub-del-group-btn { display: none; background: none; border: 1px solid rgba(255,77,106,0.4); color: var(--red); font-size: 10px; font-weight: 700; cursor: pointer; padding: 2px 8px; border-radius: var(--radius-xs); font-family: var(--font-body); flex-shrink: 0; }
+  .pub-del-group-btn { display: none; background: none; border: 1px solid rgba(255,77,106,0.4); color: var(--red); font-size: 10px; font-weight: 600; cursor: pointer; padding: 2px 8px; border-radius: var(--radius-xs); font-family: var(--font-body); flex-shrink: 0; }
   .pubs-edit-mode .pub-del-group-btn { display: inline-block; }
 
   /* ── BEAN TRACKER STYLES ──────────────────────────────── */
@@ -604,16 +602,16 @@
     border: 1px solid var(--border-hi);
     background: var(--surface2);
     color: var(--text);
-    font-size: 18px; font-weight: bold;
+    font-size: 18px; font-weight: 600;
     display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: all 0.1s;
+    cursor: pointer; transition: color 0.1s, background-color 0.1s, border-color 0.1s, opacity 0.1s, transform 0.1s;
     user-select: none;
   }
   .bean-btn:active { transform: scale(0.95); background: var(--surface3); }
   .bean-input {
     width: 44px; text-align: center; padding: 6px;
     border: 1px solid var(--border-hi); border-radius: var(--radius-xs);
-    background: var(--surface2); color: var(--text); font-weight: bold; font-size: 15px;
+    background: var(--surface2); color: var(--text); font-weight: 600; font-size: 15px;
     -moz-appearance: textfield; transition: border-color 0.15s;
   }
   .bean-input:focus { border-color: var(--accent); outline: none; }
@@ -646,17 +644,16 @@
   @keyframes ai-pulse { 0%,80%,100% { opacity: 0.15; transform: scale(0.75); } 40% { opacity: 1; transform: scale(1); } }
   .ai-run-btn {
     background: var(--accent); color: #000; border: none;
-    font-size: 13px; font-weight: 700; padding: 12px 20px;
+    font-size: 13px; font-weight: 600; padding: 12px 20px;
     border-radius: var(--radius-sm); cursor: pointer;
-    font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.5px;
-    transition: all 0.2s; width: 100%; margin-top: 10px;
-    box-shadow: 0 4px 14px var(--accent-glow);
+    font-family: var(--font-body);
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s, opacity 0.2s, transform 0.2s; width: 100%; margin-top: 10px;
   }
   .ai-run-btn:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
   .ai-run-btn:not(:disabled):active { transform: scale(0.98); }
   .ai-badge {
-    display: inline-block; font-size: 9px; font-weight: 700;
-    letter-spacing: 1px; text-transform: uppercase;
+    display: inline-block; font-size: 9px; font-weight: 600;
+
     background: var(--accent-dim); color: var(--accent);
     border: 1px solid var(--accent-border);
     padding: 2px 7px; border-radius: var(--radius-xs);
@@ -670,8 +667,8 @@
     background: var(--surface2); border: 1px solid var(--border);
     border-radius: var(--radius-sm); padding: 14px;
   }
-  .perdiem-stat-label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
-  .perdiem-stat-value { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--accent); }
+  .perdiem-stat-label { font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+  .perdiem-stat-value { font-family: var(--font-mono); font-size: 24px; font-weight: 600; color: var(--accent); }
   .perdiem-stat-sub { font-size: 10px; color: var(--muted); margin-top: 3px; }
 
   /* ── TOOL MENU CARDS ────────────────────────────────────── */
@@ -679,7 +676,7 @@
     display: flex; justify-content: space-between; align-items: center;
     background: var(--surface); border: 1px solid var(--border);
     border-radius: var(--radius-sm); padding: 16px;
-    cursor: pointer; transition: all 0.15s; text-align: left; width: 100%;
+    cursor: pointer; transition: color 0.15s, background-color 0.15s, border-color 0.15s, opacity 0.15s, transform 0.15s; text-align: left; width: 100%;
     font-family: var(--font-body);
     gap: 12px;
   }
@@ -740,7 +737,7 @@
       <circle cx="8.5" cy="8.5" r="5.5"/><path d="M15 15l-3-3"/>
     </svg>
     <input type="search" class="search-input" id="search-input"
-      placeholder="Search checklist…" autocomplete="off" autocorrect="off" spellcheck="false">
+      placeholder="Search" autocomplete="off" autocorrect="off" spellcheck="false">
     <button class="search-clear" id="search-clear" aria-label="Clear search">
       <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2.5">
         <path d="M2 2l6 6M8 2l-6 6"/>
@@ -973,12 +970,12 @@
       <div style="background: var(--surface2); border: 1px solid var(--border-hi); border-radius: var(--radius-sm); padding: 16px; text-align: center; margin-bottom: 10px;">
         <div class="tc-row" style="margin-bottom: 0;">
           <div style="border-right: 1px solid var(--border); padding-right: 10px;">
-            <div class="tc-tiny" style="color: var(--accent); font-weight: bold; text-transform: uppercase;">Crosswind</div>
-            <div id="xw-cross-out" style="font-size: 24px; font-weight: 800; color: var(--text); margin-top: 4px;">--</div>
+            <div class="tc-tiny" style="color: var(--accent); font-weight: 600;">Crosswind</div>
+            <div id="xw-cross-out" style="font-size: 24px; font-weight: 600; color: var(--text); margin-top: 4px;">--</div>
           </div>
           <div style="padding-left: 10px;">
-            <div class="tc-tiny" id="xw-hw-label" style="color: var(--accent); font-weight: bold; text-transform: uppercase;">Headwind</div>
-            <div id="xw-head-out" style="font-size: 24px; font-weight: 800; color: var(--text); margin-top: 4px;">--</div>
+            <div class="tc-tiny" id="xw-hw-label" style="color: var(--accent); font-weight: 600;">Headwind</div>
+            <div id="xw-head-out" style="font-size: 24px; font-weight: 600; color: var(--text); margin-top: 4px;">--</div>
           </div>
         </div>
       </div>
@@ -1058,8 +1055,8 @@
           </div>
       </div>
       <div style="background: var(--surface2); border: 1px solid var(--accent-border); border-radius: var(--radius-sm); padding: 16px; text-align: center; margin-bottom: 30px;">
-          <div class="tc-tiny" id="calc_generatedCodeTitle" style="color: var(--accent); font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;">Generated ACR Code</div>
-          <div id="calc_calculatedAcrDisplay" style="font-size: 26px; font-weight: 800; color: var(--text); margin-top: 6px;">-- / - / -</div>
+          <div class="tc-tiny" id="calc_generatedCodeTitle" style="color: var(--accent); font-weight: 600;">Generated ACR Code</div>
+          <div id="calc_calculatedAcrDisplay" style="font-size: 26px; font-weight: 600; color: var(--text); margin-top: 6px;">-- / - / -</div>
           <div id="calc_acrDetailsDisplay" class="tc-tiny" style="color: var(--muted); margin-top: 6px;">Awaiting input...</div>
       </div>
       <div class="tc-section-title" id="calc_pavementCardTitle" style="color: var(--accent);">Pavement Capacity (PCR)</div>
@@ -1110,8 +1107,8 @@
       <button id="calc_calculateBtn" class="tc-primary-btn" style="width: 100%; margin-bottom: 10px;">
           Calculate Compatibility
       </button>
-      <div id="calc_resultBanner" style="display:none; margin-top: 16px; padding: 20px; border-radius: var(--radius-sm); border: 2px solid; text-align: center; transition: all 0.3s ease;">
-          <h3 id="calc_resultTitle" style="font-size: 22px; font-weight: 800; text-transform: uppercase; margin-bottom: 6px;"></h3>
+      <div id="calc_resultBanner" style="display:none; margin-top: 16px; padding: 20px; border-radius: var(--radius-sm); border: 2px solid; text-align: center; transition: color 0.3s, background-color 0.3s, border-color 0.3s, opacity 0.3s, transform 0.3s;">
+          <h3 id="calc_resultTitle" style="font-size: 22px; font-weight: 600; text-transform: uppercase; margin-bottom: 6px;"></h3>
           <p id="calc_resultSummary" style="font-size: 14px; font-weight: 600; margin-bottom: 16px;"></p>
           <div id="calc_resultBreakdown" style="border-top: 1px solid var(--border-hi); padding-top: 16px; font-size: 13px; text-align: left; display: flex; flex-direction: column; gap: 8px;"></div>
       </div>
@@ -1177,7 +1174,7 @@
       <!-- Raw TAF text -->
       <div id="alt-taf-raw" style="font-family:var(--font-mono); font-size:11px; color:var(--text2); line-height:1.6; word-break:break-all; background:var(--surface2); border:1px solid var(--border); border-radius:6px; padding:10px; margin-bottom:14px;"></div>
       <!-- ETA window breakdown -->
-      <div class="tc-tiny" style="color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px;">ETA ±1 hr Window Periods</div>
+      <div class="tc-tiny" style="color:var(--accent); font-weight: 600; margin-bottom:8px;">ETA ±1 hr Window Periods</div>
       <div id="alt-taf-periods" style="font-size:12px; color:var(--text2); line-height:1.8;"></div>
       <!-- Worst-case extracted -->
       <div id="alt-taf-worst" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);"></div>
@@ -1193,7 +1190,7 @@
 
       <!-- Approach -->
       <div class="tc-card">
-        <div class="tc-section-title" style="margin-top:0; color:var(--accent);">Destination Approaches</div>
+        <div class="tc-section-title" style="margin-top:0;">Destination Approaches</div>
         <div class="alt-q">
           <label class="tc-label">Compatible instrument approach available at destination?</label>
           <div class="duty-chip-wrap" style="margin-top:8px;">
@@ -1226,7 +1223,7 @@
 
       <!-- AMC conditions -->
       <div class="tc-card">
-        <div class="tc-section-title" style="margin-top:0; color:var(--accent);">Additional AMC Conditions</div>
+        <div class="tc-section-title" style="margin-top:0;">Additional AMC Conditions</div>
         <div class="alt-q">
           <label class="tc-label">Departure or destination outside CONUS? <span style="color:var(--muted);font-weight:normal;">4.16.6.1</span></label>
           <div class="duty-chip-wrap" style="margin-top:8px;">
@@ -1288,7 +1285,7 @@
 
     <!-- ROUTE -->
     <div class="tc-card">
-      <div class="tc-section-title" style="margin-top:0; color:var(--accent);">Route</div>
+      <div class="tc-section-title" style="margin-top:0;">Route</div>
       <div class="tc-row" style="margin-bottom:14px;">
         <div>
           <label class="tc-label">Point A</label>
@@ -1313,7 +1310,7 @@
 
     <!-- WIND -->
     <div class="tc-card">
-      <div class="tc-section-title" style="margin-top:0; color:var(--accent);">Wind</div>
+      <div class="tc-section-title" style="margin-top:0;">Wind</div>
       <div class="tc-row" style="margin-bottom:10px;">
         <div>
           <label class="tc-label">Wind From (° True)</label>
@@ -1406,7 +1403,7 @@
 
     <!-- APPROACH -->
     <div class="tc-card">
-      <div class="tc-section-title" style="margin-top:0; color:var(--accent);">Approach</div>
+      <div class="tc-section-title" style="margin-top:0;">Approach</div>
       <div class="tc-row">
         <div>
           <label class="tc-label">FAF Altitude (ft MSL)</label>
@@ -1431,7 +1428,7 @@
 
     <!-- STEP-DOWN FIXES -->
     <div class="tc-card">
-      <div class="tc-section-title" style="margin-top:0; color:var(--accent);">Step-Down Fixes<span class="tc-hint">optional</span></div>
+      <div class="tc-section-title" style="margin-top:0;">Step-Down Fixes<span class="tc-hint">optional</span></div>
       <p style="color:var(--muted); font-size:12px; line-height:1.4; margin-bottom:12px;">Enter each step-down fix as its distance to the MAP and its minimum altitude. The descent is checked against every fix.</p>
       <div id="cdfa-fix-list"></div>
       <button class="tc-btn" style="width:100%; font-size:13px; padding:10px;" onclick="cdfaAddFix()">+ Add Step-Down Fix</button>
@@ -1439,7 +1436,7 @@
 
     <!-- SPEED -->
     <div class="tc-card">
-      <div class="tc-section-title" style="margin-top:0; color:var(--accent);">Speed</div>
+      <div class="tc-section-title" style="margin-top:0;">Speed</div>
       <div class="tc-row" style="grid-template-columns:1fr; margin-bottom:0;">
         <div>
           <label class="tc-label">Groundspeed (kt)</label>
@@ -1450,7 +1447,7 @@
 
     <!-- VDP -->
     <div class="tc-card">
-      <div class="tc-section-title" style="margin-top:0; color:var(--accent);">Visual Descent Point (VDP)</div>
+      <div class="tc-section-title" style="margin-top:0;">Visual Descent Point (VDP)</div>
       <p style="color:var(--muted); font-size:12px; line-height:1.4; margin-bottom:12px;">Uses the MDA and groundspeed entered above.</p>
       <div class="tc-row" style="align-items:end;">
         <div>
@@ -1497,7 +1494,7 @@
 
     <!-- AIRPORT -->
     <div class="tc-card">
-      <div class="tc-section-title" style="margin-top:0; color:var(--accent);">Airport</div>
+      <div class="tc-section-title" style="margin-top:0;">Airport</div>
       <div class="tc-row" style="margin-bottom:0;">
         <div>
           <label class="tc-label">Temperature (°C)</label>
@@ -1512,7 +1509,7 @@
 
     <!-- ALTITUDES -->
     <div class="tc-card">
-      <div class="tc-section-title" style="margin-top:0; color:var(--accent);">Published Altitudes</div>
+      <div class="tc-section-title" style="margin-top:0;">Published Altitudes</div>
       <div id="cwc-rows"></div>
       <button class="tc-btn" style="width:100%; font-size:13px; padding:10px;" onclick="cwcAdd()">+ Add Altitude</button>
     </div>
@@ -1547,10 +1544,10 @@
     <div style="color:var(--text2); font-size:13px; line-height:1.5; display:flex; flex-direction:column; gap:12px; margin-bottom:20px;">
       <p><strong style="color:var(--text);">Checklists:</strong> Tap an item to check it off. Tap the star to pin it to the top of its section. Use the search bar to quickly find items.</p>
       <p><strong style="color:var(--text);">Customization:</strong> Tap <b>EDIT</b> at the bottom to add or remove your own sections and items. Tap the app title or category headers to rename them.</p>
-      <p><strong style="color:var(--text);">Notes:</strong> Type directly into the "Notes…" field below any item to save specific details (they save automatically).</p>
+      <p><strong style="color:var(--text);">Notes:</strong> Type directly into the "Notes" field below any item to save specific details (they save automatically).</p>
       <p><strong style="color:var(--text);">Tools:</strong> Access aviation calculators, references, MAR tracking, and the suggestion box by tapping <b>Tools</b> at the bottom.</p>
     </div>
-    <button class="tc-primary-btn" style="width:100%;" onclick="document.getElementById('helpModal').style.display='none'">Got it!</button>
+    <button class="tc-primary-btn" style="width:100%;" onclick="document.getElementById('helpModal').style.display='none'">Got it</button>
   </div>
 </div>
 
@@ -1606,7 +1603,7 @@
     <h2 style="font-size:18px; margin:0 0 10px; color:var(--accent);">Clear All Events?</h2>
     <p style="color:var(--text2); font-size:13px; margin-bottom:20px; line-height:1.4;">Are you sure you want to reset your MAR tracker and clear all tracked events? This cannot be undone.</p>
     <div style="display:flex; flex-direction:column; gap:12px;">
-      <button class="tc-btn" style="text-align:center; border-color:var(--red); color:var(--red); font-weight:bold;" onclick="doResetBeans()">
+      <button class="tc-btn" style="text-align:center; border-color:var(--red); color:var(--red); font-weight: 600;" onclick="doResetBeans()">
         Yes, Clear All
       </button>
       <button class="tc-btn" onclick="document.getElementById('beanResetModal').style.display='none'">Cancel</button>
@@ -1773,7 +1770,6 @@ function applyCustomColor(hex) {
   document.documentElement.style.setProperty('--accent', hex);
   document.documentElement.style.setProperty('--accent-dim', `rgba(${r}, ${g}, ${b}, 0.18)`);
   document.documentElement.style.setProperty('--accent-border', `rgba(${r}, ${g}, ${b}, 0.45)`);
-  document.documentElement.style.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.6)`);
   localStorage.setItem('tdy2_theme_color', hex);
   const picker = document.getElementById('custom-color-picker');
   if (picker && picker.value !== hex) picker.value = hex;
@@ -2225,7 +2221,7 @@ function build() {
         row.className = 'check-item' + (state[key] ? ' done' : '') + (isImp ? ' important' : '');
         
         const noteVal = notes[key] || '';
-        const noteHtml = `<textarea class="item-notes" placeholder="Notes…" rows="1">${noteVal.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>`;
+        const noteHtml = `<textarea class="item-notes" placeholder="Notes" rows="1">${noteVal.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</textarea>`;
         const editableAttr = isEditMode ? 'contenteditable="true"' : 'contenteditable="false"';
         row.innerHTML = `
           <div class="checkbox">
@@ -2312,7 +2308,7 @@ function build() {
   addSecTab.className = 'tab';
   addSecTab.style.display = isEditMode ? 'flex' : 'none';
   addSecTab.classList.add('add-sec-tab');
-  addSecTab.innerHTML = `<span style="font-size: 16px; font-weight: 800; line-height: 1;">+</span>`;
+  addSecTab.innerHTML = `<span style="font-size: 16px; font-weight: 600; line-height: 1;">+</span>`;
   addSecTab.onclick = addSection;
   tabsNav.appendChild(addSecTab);
 
@@ -4273,11 +4269,11 @@ function doResetBeans() {
         const visColor  = r.vis  < 3    ? '#ff4d6a' : r.vis  < 5    ? '#f5c842' : 'var(--green)';
         const typeColor = r.prob ? 'var(--muted)' : (r.type === 'TEMPO' ? '#f5c842' : 'var(--accent)');
         html += `<tr style="border-bottom:1px solid rgba(255,255,255,0.05);">
-          <td style="padding:4px 6px; color:${typeColor}; font-weight:700;">${r.type}${r.prob?' (advisory)':''}</td>
+          <td style="padding:4px 6px; color:${typeColor}; font-weight: 600;">${r.type}${r.prob?' (advisory)':''}</td>
           <td style="padding:4px 6px; color:var(--text2);">${fmtTime(r.from)}</td>
           <td style="padding:4px 6px; color:var(--text2);">${fmtTime(r.to)}</td>
-          <td style="padding:4px 6px; color:${ceilColor}; font-weight:700;">${fmtCeil(r.ceil)}</td>
-          <td style="padding:4px 6px; color:${visColor}; font-weight:700;">${fmtVis(r.vis)}</td>
+          <td style="padding:4px 6px; color:${ceilColor}; font-weight: 600;">${fmtCeil(r.ceil)}</td>
+          <td style="padding:4px 6px; color:${visColor}; font-weight: 600;">${fmtVis(r.vis)}</td>
           <td style="padding:4px 6px; color:var(--text2);">${r.wind || '--'}</td>
           <td style="padding:4px 6px; color:var(--text2);">${r.wx || '--'}</td>
         </tr>`;
@@ -4296,10 +4292,10 @@ function doResetBeans() {
       const ceilC = (tafCeil !== null && tafCeil < 2000) ? '#ff4d6a' : (tafCeil !== null && tafCeil < 3000) ? '#f5c842' : 'var(--green)';
       const visC  = (tafVis  !== null && tafVis  < 3)    ? '#ff4d6a' : (tafVis  !== null && tafVis  < 5)    ? '#f5c842' : 'var(--green)';
       worstDiv.innerHTML = `
-        <div class="tc-tiny" style="color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px;">Worst Case (FM + TEMPO, used for 1-2-3 check)</div>
+        <div class="tc-tiny" style="color:var(--accent); font-weight: 600; margin-bottom:8px;">Worst Case (FM + TEMPO, used for 1-2-3 check)</div>
         <div style="display:flex; gap:24px;">
-          <div><div style="font-size:11px; color:var(--muted);">Ceiling</div><div style="font-size:20px; font-weight:800; color:${ceilC};">${tafCeil !== null ? fmtCeil(tafCeil) : 'N/A'}</div></div>
-          <div><div style="font-size:11px; color:var(--muted);">Visibility</div><div style="font-size:20px; font-weight:800; color:${visC};">${tafVis !== null ? fmtVis(tafVis) : 'N/A'}</div></div>
+          <div><div style="font-size:11px; color:var(--muted);">Ceiling</div><div style="font-size:20px; font-weight: 600; color:${ceilC};">${tafCeil !== null ? fmtCeil(tafCeil) : 'N/A'}</div></div>
+          <div><div style="font-size:11px; color:var(--muted);">Visibility</div><div style="font-size:20px; font-weight: 600; color:${visC};">${tafVis !== null ? fmtVis(tafVis) : 'N/A'}</div></div>
         </div>`;
     } else {
       worstDiv.innerHTML = '';
@@ -4379,13 +4375,13 @@ function doResetBeans() {
     let html = '';
     if (need2) {
       box.style.borderColor = '#ff4d6a';
-      html += `<div style="font-size:17px; font-weight:800; color:#ff4d6a; margin-bottom:10px;">⚠ TWO ALTERNATES REQUIRED</div>`;
+      html += `<div style="font-size:17px; font-weight: 600; color:#ff4d6a; margin-bottom:10px;">⚠ TWO ALTERNATES REQUIRED</div>`;
     } else if (need1) {
       box.style.borderColor = '#f5c842';
-      html += `<div style="font-size:17px; font-weight:800; color:#f5c842; margin-bottom:10px;">⚠ ALTERNATE REQUIRED</div>`;
+      html += `<div style="font-size:17px; font-weight: 600; color:#f5c842; margin-bottom:10px;">⚠ ALTERNATE REQUIRED</div>`;
     } else {
       box.style.borderColor = 'var(--green)';
-      html += `<div style="font-size:17px; font-weight:800; color:var(--green); margin-bottom:6px;">✓ NO ALTERNATE REQUIRED</div>`;
+      html += `<div style="font-size:17px; font-weight: 600; color:var(--green); margin-bottom:6px;">✓ NO ALTERNATE REQUIRED</div>`;
       if (!tafLoaded && Object.keys(state).length === 0)
         html += `<div style="color:var(--muted);font-size:12px;">Fetch a TAF and answer the questions above.</div>`;
       else if (!tafLoaded)
@@ -4394,14 +4390,14 @@ function doResetBeans() {
 
     if (reasons2.length) {
       html += `<div style="margin-top:12px; font-size:12px; line-height:1.8;">
-        <div style="font-weight:700; color:#ff4d6a; font-size:11px; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">Requires Two Alternates</div>`;
+        <div style="font-weight: 600; color:#ff4d6a; font-size:11px; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">Requires Two Alternates</div>`;
       reasons2.forEach(r => { html += `<div style="margin-bottom:3px;">• ${r}</div>`; });
       html += '</div>';
     }
 
     if (reasons1.length) {
       html += `<div style="margin-top:12px; font-size:12px; line-height:1.8;">
-        <div style="font-weight:700; color:#f5c842; font-size:11px; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">Requires Alternate</div>`;
+        <div style="font-weight: 600; color:#f5c842; font-size:11px; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px;">Requires Alternate</div>`;
       reasons1.forEach(r => { html += `<div style="margin-bottom:3px;">• ${r}</div>`; });
       html += '</div>';
     }
@@ -4511,7 +4507,7 @@ function doResetBeans() {
       const wc = windComp(wdir, wspd, track);
       const sign = wc >= 0 ? 'HW' : 'TW';
       const col  = wc >= 0 ? 'var(--red)' : 'var(--green)';
-      windSummEl.innerHTML = `Along-track component: <span style="color:${col}; font-weight:700;">${sign} ${Math.abs(wc).toFixed(1)} KT</span>`;
+      windSummEl.innerHTML = `Along-track component: <span style="color:${col}; font-weight: 600;">${sign} ${Math.abs(wc).toFixed(1)} KT</span>`;
     } else {
       windSummEl.innerHTML = '';
     }
@@ -4612,11 +4608,11 @@ function doResetBeans() {
       html += `<div class="tc-card" style="border-color:${sc.color}33; margin-top:10px;">
         <div class="tc-section-title" style="margin-top:0; color:${sc.color}; margin-bottom:12px;">${sc.label}</div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; font-size:13px;">
-          <div><div style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.5px;">GS A→B</div><div style="font-weight:700; font-family:var(--font-mono);">${Math.round(r.gsOut)} KT</div></div>
-          <div><div style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.5px;">GS B→A</div><div style="font-weight:700; font-family:var(--font-mono);">${Math.round(r.gsBack)} KT</div></div>
-          <div><div style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.5px;">ETP from ${ptA}</div><div style="font-weight:700; font-family:var(--font-mono); color:${sc.color};">${fmtNM(r.etpDist)} <span style="color:var(--muted); font-weight:400;">(${r.etpPct.toFixed(1)}%)</span></div></div>
-          <div><div style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.5px;">Time to ETP</div><div style="font-weight:700; font-family:var(--font-mono); color:${sc.color};">${fmtTime(r.etpTimeHrs)}</div></div>
-          ${r.fuel !== null ? `<div style="grid-column:1/-1;"><div style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.5px;">Fuel to ETP</div><div style="font-weight:700; font-family:var(--font-mono);">${Math.round(r.fuel).toLocaleString()} lbs</div></div>` : ''}
+          <div><div style="color:var(--muted); font-size:11px;">GS A→B</div><div style="font-weight: 600; font-family:var(--font-mono);">${Math.round(r.gsOut)} KT</div></div>
+          <div><div style="color:var(--muted); font-size:11px;">GS B→A</div><div style="font-weight: 600; font-family:var(--font-mono);">${Math.round(r.gsBack)} KT</div></div>
+          <div><div style="color:var(--muted); font-size:11px;">ETP from ${ptA}</div><div style="font-weight: 600; font-family:var(--font-mono); color:${sc.color};">${fmtNM(r.etpDist)} <span style="color:var(--muted); font-weight:400;">(${r.etpPct.toFixed(1)}%)</span></div></div>
+          <div><div style="color:var(--muted); font-size:11px;">Time to ETP</div><div style="font-weight: 600; font-family:var(--font-mono); color:${sc.color};">${fmtTime(r.etpTimeHrs)}</div></div>
+          ${r.fuel !== null ? `<div style="grid-column:1/-1;"><div style="color:var(--muted); font-size:11px;">Fuel to ETP</div><div style="font-weight: 600; font-family:var(--font-mono);">${Math.round(r.fuel).toLocaleString()} lbs</div></div>` : ''}
         </div>
       </div>`;
     });
@@ -4644,8 +4640,8 @@ const $   = id => document.getElementById(id);
 const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? NaN : v; };
 const ok  = v => !isNaN(v);
 const cell = (label, value, color) =>
-  `<div><div style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.5px;">${label}</div>` +
-  `<div style="font-weight:700; font-family:var(--font-mono);${color ? ' color:' + color + ';' : ''}">${value}</div></div>`;
+  `<div><div style="color:var(--muted); font-size:11px;">${label}</div>` +
+  `<div style="font-weight: 600; font-family:var(--font-mono);${color ? ' color:' + color + ';' : ''}">${value}</div></div>`;
 
 // ── CDFA CALCULATOR ───────────────────────────────────────────────────────────
 (function initCDFA() {
@@ -4793,8 +4789,8 @@ const cell = (label, value, color) =>
 
     out.innerHTML = wrap(`<div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; font-size:13px;">
       <div style="grid-column:1/-1;">
-        <div style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.5px;">VDP from Threshold</div>
-        <div style="font-weight:700; font-family:var(--font-mono); font-size:28px; color:var(--green);">${vdp.toFixed(1)} <span style="font-size:14px; color:var(--muted); font-weight:400;">NM</span></div>
+        <div style="color:var(--muted); font-size:11px;">VDP from Threshold</div>
+        <div style="font-weight: 600; font-family:var(--font-mono); font-size:28px; color:var(--green);">${vdp.toFixed(1)} <span style="font-size:14px; color:var(--muted); font-weight:400;">NM</span></div>
       </div>
       ${cell('HAT / HAA', Math.round(hat).toLocaleString() + ' ft')}
       ${cell('Path angle', theta.toFixed(2) + '°')}
@@ -4866,8 +4862,8 @@ const cell = (label, value, color) =>
     let html = buildProfile(faf, target, mda, dist, angle, vs, secs, vda, tdze, fx.inRange, fx.plan) + `<div class="tc-card" style="border-color:var(--accent-border);">
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; font-size:13px;">
         <div style="grid-column:1/-1;">
-          <div style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.5px;">Required Vertical Speed</div>
-          <div style="font-weight:700; font-family:var(--font-mono); font-size:28px; color:var(--accent);">${Math.round(vs).toLocaleString()} <span style="font-size:14px; color:var(--muted); font-weight:400;">fpm</span></div>
+          <div style="color:var(--muted); font-size:11px;">Required Vertical Speed</div>
+          <div style="font-weight: 600; font-family:var(--font-mono); font-size:28px; color:var(--accent);">${Math.round(vs).toLocaleString()} <span style="font-size:14px; color:var(--muted); font-weight:400;">fpm</span></div>
         </div>
         ${cell('Descent Angle', angle.toFixed(2) + '°')}
         ${cell('Gradient', Math.round(grad).toLocaleString() + ' ft/NM')}
@@ -4901,7 +4897,7 @@ const cell = (label, value, color) =>
     if (fx.items.length) {
       const anyBad = fx.bad.length > 0;
       const bc = anyBad ? 'var(--red)' : 'var(--green)';
-      const sh = (t, al) => `<div style="color:var(--muted); font-size:10px; font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.6px; text-align:${al};">${t}</div>`;
+      const sh = (t, al) => `<div style="color:var(--muted); font-size:10px; font-family:var(--font-mono); text-align:${al};">${t}</div>`;
       const G  = 'display:grid; grid-template-columns:0.7fr 1fr 1fr 1fr; gap:6px;';
       let rowsHtml = fx.items.map(f => {
         if (f.outside) {
@@ -4910,10 +4906,10 @@ const cell = (label, value, color) =>
         }
         const mTxt = (f.margin >= 0 ? '+' : '−') + Math.abs(Math.round(f.margin)).toLocaleString() + ' ft';
         return `<div style="${G} font-family:var(--font-mono); font-size:13px; padding:6px 0; border-top:1px solid var(--border);">
-          <div style="font-weight:700;">${f.d.toFixed(1)}</div>
+          <div style="font-weight: 600;">${f.d.toFixed(1)}</div>
           <div style="text-align:right;">${Math.round(f.alt).toLocaleString()}</div>
           <div style="text-align:right;">${Math.round(f.pathAlt).toLocaleString()}</div>
-          <div style="text-align:right; font-weight:700; color:${f.viol ? 'var(--red)' : 'var(--green)'};">${mTxt}</div></div>`;
+          <div style="text-align:right; font-weight: 600; color:${f.viol ? 'var(--red)' : 'var(--green)'};">${mTxt}</div></div>`;
       }).join('');
 
       let planHtml = '';
@@ -4934,7 +4930,7 @@ const cell = (label, value, color) =>
 
       html += `<div class="tc-section-title" style="margin-bottom:10px;">Step-Down Check</div>
         <div class="tc-card" style="border-color:${bc};">
-          <div style="font-size:13px; font-weight:700; color:${bc}; margin-bottom:10px;">${anyBad
+          <div style="font-size:13px; font-weight: 600; color:${bc}; margin-bottom:10px;">${anyBad
             ? (fx.bad.length === 1 ? '1 fix' : fx.bad.length + ' fixes') + ' below minimum on the constant descent'
             : 'Constant descent clears all step-down fixes'}</div>
           <div style="${G} padding-bottom:6px;">${sh('NM to MAP','left')}${sh('Min alt','right')}${sh('Path alt','right')}${sh('Margin','right')}</div>
@@ -4952,7 +4948,7 @@ const cell = (label, value, color) =>
     }
     const showHat = ok(tdze);
     const cols = showHat ? '1fr 1fr 1fr' : '1fr 1fr';
-    const hdr = (t, al) => `<div style="color:var(--muted); font-size:10px; font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.8px; text-align:${al};">${t}</div>`;
+    const hdr = (t, al) => `<div style="color:var(--muted); font-size:10px; font-family:var(--font-mono); text-align:${al};">${t}</div>`;
     html += `<div class="tc-section-title" style="margin-bottom:10px;">Altitude vs Distance</div>
       <div class="tc-card" style="padding:0; overflow:hidden;">
         <div style="display:grid; grid-template-columns:${cols}; padding:10px 14px; background:var(--surface2); border-bottom:1px solid var(--border);">
@@ -4963,7 +4959,7 @@ const cell = (label, value, color) =>
         const a10 = Math.round(alt / 10) * 10;
         const edge = (r.tag === 'FAF' || r.tag === 'MAP');
         const lbl = (Number.isInteger(r.d) ? r.d.toFixed(0) : r.d.toFixed(1)) + (r.tag ? ` <span style="color:var(--accent); font-size:10px; margin-left:4px;">${r.tag}</span>` : '');
-        return `<div style="display:grid; grid-template-columns:${cols}; padding:9px 14px; font-family:var(--font-mono); font-size:13px; ${i < rows.length - 1 ? 'border-bottom:1px solid var(--border);' : ''} ${edge ? 'font-weight:700;' : ''}">
+        return `<div style="display:grid; grid-template-columns:${cols}; padding:9px 14px; font-family:var(--font-mono); font-size:13px; ${i < rows.length - 1 ? 'border-bottom:1px solid var(--border);' : ''} ${edge ? 'font-weight: 600;' : ''}">
           <div>${lbl}</div>
           <div style="text-align:right;">${a10.toLocaleString()}</div>
           ${showHat ? `<div style="text-align:right; color:var(--muted);">${(Math.round((alt - tdze) / 10) * 10).toLocaleString()}</div>` : ''}
@@ -5068,7 +5064,7 @@ const cell = (label, value, color) =>
     </div>`;
 
     const G = 'display:grid; grid-template-columns:1.3fr 1fr 0.8fr 1fr; gap:6px; align-items:center;';
-    const hd = (t, al) => `<div style="color:var(--muted); font-size:10px; font-family:var(--font-mono); text-transform:uppercase; letter-spacing:.6px; text-align:${al};">${t}</div>`;
+    const hd = (t, al) => `<div style="color:var(--muted); font-size:10px; font-family:var(--font-mono); text-align:${al};">${t}</div>`;
     html += `<div class="tc-card" style="padding:0; overflow:hidden;">
       <div style="${G} padding:10px 14px; background:var(--surface2); border-bottom:1px solid var(--border);">
         ${hd('Altitude', 'left')}${hd('Published', 'right')}${hd('Add', 'right')}${hd('Corrected', 'right')}
@@ -5076,11 +5072,11 @@ const cell = (label, value, color) =>
       items.map((r, i) => {
         const has = r.corr > 0;
         return `<div style="${G} padding:10px 14px; font-family:var(--font-mono); ${i < items.length - 1 ? 'border-bottom:1px solid var(--border);' : ''}">
-          <div><div style="font-size:12px; font-weight:700; font-family:var(--font-body); color:var(--text);">${esc(r.label) || '—'}</div>
+          <div><div style="font-size:12px; font-weight: 600; font-family:var(--font-body); color:var(--text);">${esc(r.label) || '—'}</div>
             <div style="font-size:10px; color:var(--muted);">${r.H > 0 ? Math.round(r.H).toLocaleString() + ' ft above airport' : 'at/below field'}</div></div>
           <div style="text-align:right; font-size:13px;">${Math.round(r.alt).toLocaleString()}</div>
           <div style="text-align:right; font-size:13px; color:${has ? 'var(--yellow)' : 'var(--muted)'};">${has ? '+' + r.corr : '0'}</div>
-          <div style="text-align:right; font-size:14px; font-weight:700; color:${has ? 'var(--accent)' : 'var(--text)'};">${Math.round(r.corrected).toLocaleString()}</div>
+          <div style="text-align:right; font-size:14px; font-weight: 600; color:${has ? 'var(--accent)' : 'var(--text)'};">${Math.round(r.corrected).toLocaleString()}</div>
         </div>`;
       }).join('') + `</div>`;
 
