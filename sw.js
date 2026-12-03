@@ -1,7 +1,7 @@
 // Step Desk — Service Worker
 // Bump CACHE_NAME whenever you deploy a new version of index.html
 // to force all clients to re-cache.
-const CACHE_NAME = 'step-desk-v1';
+const CACHE_NAME = 'step-desk-v2';
 
 const ASSETS = [
   './',
