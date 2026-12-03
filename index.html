@@ -4639,14 +4639,19 @@ function doResetBeans() {
   etpCalc();
 })();
 
+// ── Shared helpers for the calculator blocks below ───────────────────────────
+const $   = id => document.getElementById(id);
+const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? NaN : v; };
+const ok  = v => !isNaN(v);
+const cell = (label, value, color) =>
+  `<div><div style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.5px;">${label}</div>` +
+  `<div style="font-weight:700; font-family:var(--font-mono);${color ? ' color:' + color + ';' : ''}">${value}</div></div>`;
+
 // ── CDFA CALCULATOR ───────────────────────────────────────────────────────────
 (function initCDFA() {
   const FT_PER_NM = 6076.12;
   const toRad = d => d * Math.PI / 180;
   const toDeg = r => r * 180 / Math.PI;
-  const $   = id => document.getElementById(id);
-  const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? NaN : v; };
-  const ok  = v => !isNaN(v);
 
   // ── Step-down fixes (state kept in memory; rows re-rendered only on add/remove) ──
   let fixes = [];
@@ -4682,9 +4687,6 @@ function doResetBeans() {
     const t = Math.round(sec);
     return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
   };
-  const cell = (label, value, color) =>
-    `<div><div style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.5px;">${label}</div>` +
-    `<div style="font-weight:700; font-family:var(--font-mono);${color ? ' color:' + color + ';' : ''}">${value}</div></div>`;
   const note = (txt, color) =>
     `<div style="grid-column:1/-1; font-size:12px; color:${color}; line-height:1.4;">${txt}</div>`;
 
@@ -4994,9 +4996,6 @@ function doResetBeans() {
   //   L0 = 0.00198 °C/ft
   // Accurate to ~5% for sources up to 10,000 ft and heights up to 5,000 ft above the source.
   const L0 = 0.00198;
-  const $ = id => document.getElementById(id);
-  const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? NaN : v; };
-  const ok = v => !isNaN(v);
   const esc = t => String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
   const defaults = () => [{ label: 'FAF', alt: '' }, { label: 'MDA / DA', alt: '' }, { label: 'Missed approach', alt: '' }];
   let rows = defaults();
@@ -5033,9 +5032,6 @@ function doResetBeans() {
   window.cwcEdit = function (i, f, v) { if (rows[i]) { rows[i][f] = v; calc(); } };
   ['cwc-temp', 'cwc-elev'].forEach(id => $(id).addEventListener('input', calc));
 
-  const cell = (label, value, color) =>
-    `<div><div style="color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.5px;">${label}</div>` +
-    `<div style="font-weight:700; font-family:var(--font-mono);${color ? ' color:' + color + ';' : ''}">${value}</div></div>`;
   const note = (txt, color) => `<div style="font-size:12px; color:${color}; line-height:1.45;">${txt}</div>`;
 
   function calc() {
